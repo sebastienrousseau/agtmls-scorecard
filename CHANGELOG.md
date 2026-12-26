@@ -3,6 +3,16 @@
 
 # Changelog
 
+## [0.0.36] - 2026-12-26
+
+**In lockstep with the AgtMLS family.** Advances `agtmls-scorecard` to
+`0.0.36`.
+
+### Added
+
+- OpenSSF Scorecard workflow (`egress-policy: block`) and family plan link in
+  `README.md` (P0.2, P0.8).
+
 ## [0.0.35] - 2026-11-17
 
 **In lockstep with the AgtMLS family.** Every member of the family now
