@@ -95,6 +95,11 @@ first run is pinned in `tests/` in both directions.
 
 Raising **coverage** is worth more than raising any score.
 
+## Implementation plan
+
+Family roadmap, scored audits and cross-repository milestones live in
+[`agtmls/docs/IMPLEMENTATION-PLAN.md`](https://github.com/sebastienrousseau/agtmls/blob/main/docs/IMPLEMENTATION-PLAN.md).
+
 ## Licence
 
 Apache-2.0 OR MIT.
