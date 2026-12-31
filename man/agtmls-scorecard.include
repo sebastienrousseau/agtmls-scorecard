@@ -1,0 +1,62 @@
+[>DESCRIPTION]
+.\" SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+.\" SPDX-License-Identifier: Apache-2.0 OR MIT
+.\" What the argument parser cannot say. scripts/build_manpage.py joins the two.
+agtmls\-scorecard reads a repository on this computer and says how well it keeps
+the AgtMLS rubric for quality.
+It prints two numbers: the score, over the criteria it could check, and the
+coverage, the part of the rubric that it could check at all.
+A criterion that it cannot decide is never counted as passed.
+It changes nothing in the repository and needs no network.
+.PP
+
+/^\.SH OPTIONS$/
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+show this help message and exit
+
+[=EXIT STATUS]
+.TP
+.B 0
+Every repository was scored, and reached the limits that were given.
+.TP
+.B 1
+A score is below \fB\-\-fail\-under\fR, or a coverage below
+\fB\-\-min\-coverage\fR.
+.TP
+.B 2
+The command line has an unknown option or a wrong value.
+
+[=EXAMPLES]
+Score the repository in the current directory:
+.PP
+.RS 4
+.EX
+agtmls\-scorecard
+.EE
+.RE
+.PP
+Fail in CI below 8 of 10, or when less than 40 percent could be checked:
+.PP
+.RS 4
+.EX
+agtmls\-scorecard . \-\-fail\-under 8 \-\-min\-coverage 0.4
+.EE
+.RE
+.PP
+Write the report of another repository as JSON:
+.PP
+.RS 4
+.EX
+agtmls\-scorecard ../other\-repo \-\-json
+.EE
+.RE
+
+[=REPORTING BUGS]
+.UR https://github.com/sebastienrousseau/agtmls\-scorecard/issues
+.UE
+
+[=SEE ALSO]
+.BR agtmls (1),
+.BR agtmls\-mcp (1),
+.BR agtmls\-lsp (1)

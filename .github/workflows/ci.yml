@@ -70,6 +70,47 @@ jobs:
           RESULT: ${{ needs.test.result }}
         run: test "$RESULT" = success
 
+  manpage:
+    # The page is built from the argument parser while the wheel is built.
+    # Installing the wheel into an empty environment proves that a person
+    # gets the page, and uninstalling that it goes.
+    name: manual page
+    runs-on: ubuntu-latest
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: block
+          allowed-endpoints: >
+            github.com:443
+            api.github.com:443
+            objects.githubusercontent.com:443
+            release-assets.githubusercontent.com:443
+            raw.githubusercontent.com:443
+            pypi.org:443
+            files.pythonhosted.org:443
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install the build tools (hash-pinned)
+        run: pip install --require-hashes -r .github/requirements/man.txt
+      - name: Compare the page with --help
+        run: |
+          python3 -m unittest -v tests.test_manpage 2>&1 | tee result
+          grep -q '^OK$' result
+      - name: Install the wheel into an empty environment
+        run: |
+          pip wheel . --no-deps --no-build-isolation -w wheel
+          python3 -m venv stage
+          page=stage/share/man/man1/agtmls-scorecard.1
+          stage/bin/pip install --no-index wheel/*.whl
+          test -s "$page"
+          said=$(man --warnings -E UTF-8 -l -Tutf8 -Z "$page" 2>&1 >/dev/null)
+          test -z "$said" || { echo "::error::$said"; exit 1; }
+          stage/bin/pip uninstall -y agtmls-scorecard
+          test ! -e "$page"
+
   self-score:
     name: scores itself
     runs-on: ubuntu-latest

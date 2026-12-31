@@ -9,6 +9,7 @@ import json
 import sys
 from pathlib import Path
 
+from . import __version__
 from .checks import evaluate
 from .model import Report, Status
 from .repo import Repo
@@ -63,7 +64,8 @@ def render(report: Report, verbose: bool) -> None:
             print(f"    {category.title}: {len(category.failures)} failing")
 
 
-def main(argv: list[str] | None = None) -> int:
+def build_parser() -> argparse.ArgumentParser:
+    """The command line; the manual page is built from it."""
     parser = argparse.ArgumentParser(
         prog="agtmls-scorecard",
         description="Score a repository against the AgtMLS rubric.",
@@ -72,7 +74,14 @@ def main(argv: list[str] | None = None) -> int:
             "that is. Both are printed because either alone can mislead."
         ),
     )
-    parser.add_argument("paths", nargs="*", type=Path, default=[Path.cwd()])
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    parser.add_argument_group("arguments").add_argument(
+        "paths",
+        nargs="*",
+        type=Path,
+        default=[Path.cwd()],
+        help="the repositories to score (default: the current directory)",
+    )
     parser.add_argument("--json", action="store_true", help="machine-readable report")
     parser.add_argument("--verbose", "-v", action="store_true", help="show passing criteria too")
     parser.add_argument(
@@ -88,7 +97,11 @@ def main(argv: list[str] | None = None) -> int:
         help="exit 1 if less than this fraction of the rubric could be evaluated. "
              "Use it with --fail-under, or a high score on three checked criteria passes.",
     )
-    args = parser.parse_args(argv)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
 
     reports = [score(path) for path in args.paths]
     if args.json:

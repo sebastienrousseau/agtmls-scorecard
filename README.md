@@ -63,10 +63,13 @@
 ### As a CLI tool
 
 ```bash
-pipx install agtmls-scorecard==0.0.36
+pipx install agtmls-scorecard==0.0.37
 # or one-shot:
-uvx agtmls-scorecard==0.0.36 .
+uvx agtmls-scorecard==0.0.37 .
 ```
+
+The package brings a manual page: `share/man/man1/agtmls-scorecard.1` in the
+environment. With that environment active, `man agtmls-scorecard` finds it.
 
 ---
 
