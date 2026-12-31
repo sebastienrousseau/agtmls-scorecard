@@ -3,6 +3,17 @@
 
 # Changelog
 
+## [0.0.37] - 2026-12-31
+
+### Added
+
+- A manual page, `agtmls-scorecard(1)`. It is built from the argument parser
+  while the wheel is built (`hatch_build.py`, `scripts/build_manpage.py`) and
+  installed under `share/man/man1`. A test compares it with `--help` both
+  ways, and CI fails when the page is missing or `man` warns about it.
+- `--version`.
+- `--help` says what the `paths` are.
+
 ## [0.0.36] - 2026-12-26
 
 **In lockstep with the AgtMLS family.** Advances `agtmls-scorecard` to

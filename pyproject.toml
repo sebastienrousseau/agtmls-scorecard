@@ -2,12 +2,13 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 
 [build-system]
-requires = ["hatchling"]
+# argparse-manpage builds the manual page; the tool itself has no dependency.
+requires = ["hatchling", "argparse-manpage>=4.8"]
 build-backend = "hatchling.build"
 
 [project]
 name = "agtmls-scorecard"
-version = "0.0.36"
+version = "0.0.37"
 description = "Score a repository against the AgtMLS rubric, and say how much of the rubric could actually be evaluated"
 readme = "README.md"
 license = "Apache-2.0 OR MIT"
@@ -33,3 +34,6 @@ agtmls-scorecard = "agtmls_scorecard.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/agtmls_scorecard"]
+
+# hatch_build.py: the manual page, under share/man/man1.
+[tool.hatch.build.targets.wheel.hooks.custom]
